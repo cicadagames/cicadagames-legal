@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CicadaGames — Правовые документы</title>
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --text: #16202e;
+      --muted: #5a6a7f;
+      --border: #dce5f0;
+      --accent: #2563eb;
+      --accent-soft: #e8f0fe;
+      --accent-text: #1d4ed8;
+      --shadow: 0 8px 28px rgba(22, 32, 46, 0.06);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e141d;
+        --surface: #161f2c;
+        --surface-soft: #1e2938;
+        --text: #eef2f7;
+        --muted: #98a8bc;
+        --border: #263447;
+        --accent: #60a5fa;
+        --accent-soft: #1b2f4d;
+        --accent-text: #93c5fd;
+        --shadow: 0 10px 32px rgba(0, 0, 0, 0.32);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .section-title {
+      margin: 24px 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding-left: 4px;
+    }
+
+    .games {
+      display: grid;
+      gap: 12px;
+    }
+
+    .game-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .game-card:hover,
+    .game-card:focus-visible {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .game-info {
+      min-width: 0;
+    }
+
+    .game-name {
+      margin: 0 0 4px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .game-meta {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .arrow {
+      font-size: 20px;
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    footer a {
+      color: var(--accent-text);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 22px 18px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .game-card {
+        padding: 16px;
+      }
+
+      .game-name {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CG</span>
+        <span>CicadaGames</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <!-- ===== РУССКАЯ ВЕРСИЯ ===== -->
+    <main class="lang-block" data-lang="ru">
+      <header class="hero">
+        <h1>Правовые документы CicadaGames</h1>
+        <p class="subtitle">Официальные политики конфиденциальности мобильных игр студии CicadaGames, опубликованных в RuStore.</p>
+      </header>
+
+      <h2 class="section-title">Игры студии</h2>
+      <div class="games">
+        <a class="game-card" href="./obby-math-games.html">
+          <div class="game-info">
+            <h3 class="game-name">Обби: Математика</h3>
+            <p class="game-meta">Obby: Math Mini Games · com.CicadaGames.ObbyMathMiniGames</p>
+            <div class="badges">
+              <span class="badge">Политика конфиденциальности</span>
+              <span class="badge">RuStore · Android</span>
+            </div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!--
+        ШАБЛОН ДЛЯ НОВОЙ ИГРЫ (скопируйте этот блок и раскомментируйте):
+        <a class="game-card" href="./new-game.html">
+          <div class="game-info">
+            <h3 class="game-name">Название новой игры</h3>
+            <p class="game-meta">English Name · com.CicadaGames.NewGame</p>
+            <div class="badges">
+              <span class="badge">Политика конфиденциальности</span>
+              <span class="badge">RuStore · Android</span>
+            </div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        -->
+      </div>
+
+      <footer>
+        © CicadaGames · По вопросам: <a href="mailto:cicadagamesforallhelp@gmail.com">cicadagamesforallhelp@gmail.com</a>
+      </footer>
+    </main>
+
+    <!-- ===== ENGLISH VERSION ===== -->
+    <main class="lang-block" data-lang="en" hidden>
+      <header class="hero">
+        <h1>CicadaGames Legal Documents</h1>
+        <p class="subtitle">Official privacy policies for mobile games by CicadaGames published on RuStore.</p>
+      </header>
+
+      <h2 class="section-title">Games</h2>
+      <div class="games">
+        <a class="game-card" href="./obby-math-games.html">
+          <div class="game-info">
+            <h3 class="game-name">Obby: Math Mini Games</h3>
+            <p class="game-meta">Обби: Математика · com.CicadaGames.ObbyMathMiniGames</p>
+            <div class="badges">
+              <span class="badge">Privacy Policy</span>
+              <span class="badge">RuStore · Android</span>
+            </div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!--
+        TEMPLATE FOR A NEW GAME (copy this block and uncomment):
+        <a class="game-card" href="./new-game.html">
+          <div class="game-info">
+            <h3 class="game-name">New Game Name</h3>
+            <p class="game-meta">com.CicadaGames.NewGame</p>
+            <div class="badges">
+              <span class="badge">Privacy Policy</span>
+              <span class="badge">RuStore · Android</span>
+            </div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        -->
+      </div>
+
+      <footer>
+        © CicadaGames · Contact: <a href="mailto:cicadagamesforallhelp@gmail.com">cicadagamesforallhelp@gmail.com</a>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var titles = {
+        ru: 'CicadaGames — Правовые документы',
+        en: 'CicadaGames — Legal Documents'
+      };
+      var buttons = document.querySelectorAll('[data-set-lang]');
+      var blocks = document.querySelectorAll('.lang-block');
+
+      function setLang(lang) {
+        document.documentElement.lang = lang;
+        document.title = titles[lang] || titles.ru;
+        blocks.forEach(function (el) {
+          el.hidden = el.getAttribute('data-lang') !== lang;
+        });
+        buttons.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-set-lang'));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
